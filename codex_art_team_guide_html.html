@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAI Codex｜游戏美术团队完整入门指引</title>
+  <style>
+    :root {
+      --bg: #181816;
+      --panel: #242421;
+      --panel-2: #2c2c28;
+      --panel-3: #33332e;
+      --text: #f3f0e8;
+      --muted: #b9b4a8;
+      --soft: #8e887a;
+      --line: rgba(255,255,255,0.08);
+      --accent: #9d8cff;
+      --accent-2: #7de2c4;
+      --warn: #f2d49b;
+      --warn-bg: #f4dfb8;
+      --warn-text: #5e4424;
+      --green-bg: #dff6ed;
+      --green-text: #1c594a;
+      --blue-bg: #e0e4ff;
+      --blue-text: #373a86;
+      --cream: #f6ead4;
+      --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 18% 0%, rgba(157,140,255,.16), transparent 36%),
+        radial-gradient(circle at 85% 8%, rgba(125,226,196,.10), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      letter-spacing: .01em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 34px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(24,24,22,.82);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-weight: 800;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .pill.blue { background: var(--blue-bg); color: var(--blue-text); }
+    .pill.green { background: var(--green-bg); color: var(--green-text); }
+    .pill.cream { background: var(--cream); color: #704d21; }
+    .pill.dark { background: rgba(255,255,255,.08); color: var(--muted); border: 1px solid var(--line); }
+
+    aside {
+      position: sticky;
+      top: 78px;
+      align-self: start;
+      max-height: calc(100vh - 100px);
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .toc {
+      background: rgba(36,36,33,.72);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toc-title {
+      font-size: 13px;
+      color: var(--soft);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+
+    .toc a {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin: 2px 0;
+      transition: .2s ease;
+    }
+
+    .toc a:hover {
+      color: var(--text);
+      background: rgba(255,255,255,.06);
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.025));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: var(--shadow);
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero:before {
+      content: "";
+      position: absolute;
+      inset: -120px -160px auto auto;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(157,140,255,.20), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -.045em;
+      margin: 0 0 18px;
+      max-width: 760px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 780px;
+      margin: 0 0 22px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: var(--radius-md);
+      padding: 17px 20px;
+      margin: 0 0 34px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid rgba(94,68,36,.14);
+    }
+
+    section {
+      margin: 0 0 42px;
+      scroll-margin-top: 86px;
+    }
+
+    .section-head {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 25px;
+      line-height: 1.25;
+      letter-spacing: -.02em;
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 18px;
+      line-height: 1.4;
+      margin: 26px 0 10px;
+      color: #fffaf0;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    strong {
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.035));
+      border: 1px solid rgba(255,255,255,.095);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-height: 100%;
+    }
+
+    .card h3,
+    .card h4 {
+      margin-top: 0;
+    }
+
+    .card h4 {
+      color: #fffaf0;
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .card p,
+    .card li {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(157,140,255,.13);
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+
+    ul, ol {
+      color: var(--muted);
+      padding-left: 1.25em;
+      margin: 8px 0 14px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .list-clean {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .list-clean li {
+      position: relative;
+      padding-left: 20px;
+    }
+
+    .list-clean li:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .78em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-2);
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .compare .card:first-child { border-color: rgba(125,226,196,.18); }
+    .compare .card:last-child { border-color: rgba(157,140,255,.24); }
+
+    .step {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step:last-child {
+      border-bottom: none;
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(157,140,255,.14);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+    }
+
+    .callout {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: rgba(125,226,196,.08);
+      border: 1px solid rgba(125,226,196,.20);
+      margin: 18px 0;
+    }
+
+    .callout.warn {
+      background: rgba(242,212,155,.10);
+      border-color: rgba(242,212,155,.25);
+    }
+
+    .callout.purple {
+      background: rgba(157,140,255,.10);
+      border-color: rgba(157,140,255,.24);
+    }
+
+    .callout-title {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .prompt {
+      background: #11110f;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      overflow: auto;
+      color: #e8e1d4;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      margin: 12px 0 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.035);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--text);
+      background: rgba(255,255,255,.055);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 12px;
+    }
+
+    .phase {
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+
+    .phase-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .phase h3 {
+      margin: 0;
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        grid-template-columns: 1fr;
+        padding: 20px 16px 60px;
+      }
+
+      aside {
+        position: relative;
+        top: 0;
+        max-height: none;
+      }
+
+      .toc {
+        box-shadow: none;
+      }
+
+      .grid.cols-2,
+      .grid.cols-3,
+      .grid.cols-4,
+      .compare {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 30px 22px;
+      }
+
+      .top-actions {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: #111;
+      }
+      .topbar, aside {
+        display: none;
+      }
+      .page {
+        display: block;
+        max-width: none;
+        padding: 0;
+      }
+      .hero, .card, .phase, .callout, .notice, .prompt, table {
+        box-shadow: none;
+        background: white;
+        color: #111;
+        border-color: #ddd;
+      }
+      p, li, td, th, .card p, .card li {
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <span>Codex Agent 入门指引｜游戏美术团队</span>
+      </div>
+      <div class="top-actions">
+        <span class="pill dark">适合新人查阅</span>
+        <span class="pill dark">美术 / TA / 主美 / 制作人</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <aside>
+      <nav class="toc">
+        <p class="toc-title">目录</p>
+        <a href="#intro">一、Codex 是什么</a>
+        <a href="#value">二、为什么美术团队需要 Codex</a>
+        <a href="#capability">三、核心能力</a>
+        <a href="#usecase">四、美术研发落地场景</a>
+        <a href="#start">五、新人上手流程</a>
+        <a href="#tips">六、使用技巧</a>
+        <a href="#prompts">七、常用提示词模板</a>
+        <a href="#risk">八、风险与边界</a>
+        <a href="#workflow">九、团队工作流</a>
+        <a href="#plan">十、入门到精通学习计划</a>
+        <a href="#level">十一、能力分级</a>
+        <a href="#library">十二、团队资料库建设</a>
+        <a href="#summary">十三、总结</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="eyebrow">游戏研发团队 · 美术向入门指引</div>
+        <h1>OpenAI Codex<br />完整入门指引</h1>
+        <p>从 AI 编程助手到全能软件工程智能体，帮助美术、策划、技术美术、主美与制作人快速建立 Codex 高效协作的能力体系。</p>
+        <div class="hero-pills">
+          <span class="pill blue">2026 学习版</span>
+          <span class="pill green">面向游戏美术团队</span>
+          <span class="pill cream">适合非程序背景阅读</span>
+        </div>
+      </section>
+
+      <div class="notice">⚠️ 使用原则：Codex 可以协助理解项目、生成代码、检查资源和编写工具，但所有工程修改都必须经过人工审查。新人阶段建议从“只读检查、生成报告、不修改源文件”的低风险任务开始。</div>
+
+      <section id="intro">
+        <div class="section-head">
+          <div class="section-kicker">Part 01</div>
+          <h2>Codex 是什么</h2>
+        </div>
+        <p><strong>Codex 是 OpenAI 推出的 AI 编程智能体。</strong>它不是普通的代码补全工具，也不只是聊天问答工具，而是可以理解项目上下文、读取代码、修改文件、运行命令、解释问题、生成补丁并协助推进工程任务的 AI 助手。</p>
+        <p>对于游戏研发团队而言，可以把 Codex 理解为一个“懂工程的执行型助手”。它既能帮助程序员处理代码，也能帮助技术美术和美术团队处理资源规范、工具脚本、工程理解、报错排查、文档沉淀等工作。</p>
+
+        <div class="compare">
+          <div class="card">
+            <div class="icon">G</div>
+            <h3>普通 ChatGPT 更像顾问</h3>
+            <ul class="list-clean">
+              <li>适合问答、方案讨论、文档撰写。</li>
+              <li>适合提示词设计、需求拆解、知识解释。</li>
+              <li>更偏“想清楚问题、写清楚方案”。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="icon">C</div>
+            <h3>Codex 更像工程助手</h3>
+            <ul class="list-clean">
+              <li>适合进入代码项目，读取和修改文件。</li>
+              <li>适合编写脚本、修复 Bug、运行检查。</li>
+              <li>更偏“动手执行、生成变更、验证结果”。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="value">
+        <div class="section-head">
+          <div class="section-kicker">Part 02</div>
+          <h2>为什么美术团队需要 Codex</h2>
+        </div>
+        <p>美术团队的核心能力是审美、视觉创意、风格控制和内容生产。但在真实游戏研发中，美术团队还会长期面对大量工程化问题，例如资源命名、目录规范、图集配置、Prefab 引用、贴图尺寸、配置表字段、提交检查、工具使用等。</p>
+        <p>Codex 的价值不是让美术设计师变成程序员，而是让美术团队具备更强的工程协作能力和自动化意识。</p>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <h4>降低重复劳动</h4>
+            <p>把资源检查、命名检查、尺寸统计、文件清单导出等重复工作交给脚本处理。</p>
+          </div>
+          <div class="card">
+            <h4>降低沟通成本</h4>
+            <p>将美术语言转化为程序可执行的技术需求，减少来回沟通和理解偏差。</p>
+          </div>
+          <div class="card">
+            <h4>提升流程沉淀</h4>
+            <p>把团队经验转化为工具、规范、提示词模板、排查文档和新人培训材料。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="capability">
+        <div class="section-head">
+          <div class="section-kicker">Part 03</div>
+          <h2>Codex 的核心能力</h2>
+        </div>
+        <div class="grid cols-3">
+          <div class="card">
+            <div class="icon">&lt;/&gt;</div>
+            <h3>代码生成</h3>
+            <p>根据自然语言需求生成 Python、C#、Unity Editor、Unreal Python、前端页面、自动化脚本等代码。</p>
+          </div>
+          <div class="card">
+            <div class="icon">?</div>
+            <h3>代码理解</h3>
+            <p>解释项目目录、工具脚本、资源加载逻辑、配置文件结构，让新人更快理解陌生工程。</p>
+          </div>
+          <div class="card">
+            <div class="icon">!</div>
+            <h3>调试修复</h3>
+            <p>根据报错、日志和上下文分析问题原因，提出排查步骤和修复方案。</p>
+          </div>
+          <div class="card">
+            <div class="icon">R</div>
+            <h3>代码审查</h3>
+            <p>检查工具代码是否存在误删风险、路径问题、异常处理不足、日志不清晰等问题。</p>
+          </div>
+          <div class="card">
+            <div class="icon">A</div>
+            <h3>流程自动化</h3>
+            <p>将人工检查流程转换为脚本化、工具化、可重复执行的标准流程。</p>
+          </div>
+          <div class="card">
+            <div class="icon">D</div>
+            <h3>文档生成</h3>
+            <p>根据代码、流程或工具生成使用说明、新人文档、规范清单和常见问题手册。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="usecase">
+        <div class="section-head">
+          <div class="section-kicker">Part 04</div>
+          <h2>游戏美术研发的落地场景</h2>
+        </div>
+
+        <h3>4.1 UI 资源检查</h3>
+        <div class="grid cols-2">
+          <div class="card">
+            <h4>可处理问题</h4>
+            <ul>
+              <li>图标尺寸不统一。</li>
+              <li>按钮状态资源缺失。</li>
+              <li>命名不符合规范。</li>
+              <li>图片格式错误。</li>
+              <li>多语言字段缺失。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>典型产出</h4>
+            <ul>
+              <li>UI 图片检查脚本。</li>
+              <li>CSV 问题报告。</li>
+              <li>Unity Editor 检查面板。</li>
+              <li>UI 资源提交前自查清单。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>4.2 角色资源流程</h3>
+        <div class="grid cols-2">
+          <div class="card">
+            <h4>可处理问题</h4>
+            <ul>
+              <li>角色目录缺少 model、texture、material、animation。</li>
+              <li>贴图命名不统一。</li>
+              <li>动作文件数量不完整。</li>
+              <li>材质球引用异常。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>典型产出</h4>
+            <ul>
+              <li>角色资源完整性检查工具。</li>
+              <li>角色提交规范文档。</li>
+              <li>FBX / 贴图 / 动作文件统计报告。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>4.3 场景资源流程</h3>
+        <div class="grid cols-2">
+          <div class="card">
+            <h4>可处理问题</h4>
+            <ul>
+              <li>大尺寸贴图过多。</li>
+              <li>资源体积不可控。</li>
+              <li>重复模型和重复贴图。</li>
+              <li>场景资源目录混乱。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4>典型产出</h4>
+            <ul>
+              <li>场景贴图尺寸统计脚本。</li>
+              <li>大文件检查报告。</li>
+              <li>场景资源清单导出工具。</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>4.4 技术美术工具开发</h3>
+        <p>Codex 对 TA 尤其有价值，可以辅助开发 Unity Editor 工具、Unreal Python 工具、Maya / Blender Python 脚本、资源导出工具、检查工具和批处理工具。</p>
+
+        <div class="callout purple">
+          <div class="callout-title">推荐优先落地方向</div>
+          <p>第一阶段不要做“大而全”的美术资源管理系统。建议先从 UI 图标尺寸检查、命名规范检查、资源清单导出这类规则明确、风险较低、收益明显的任务开始。</p>
+        </div>
+      </section>
+
+      <section id="start">
+        <div class="section-head">
+          <div class="section-kicker">Part 05</div>
+          <h2>新人如何上手 Codex</h2>
+        </div>
+        <div class="step">
+          <div class="step-num">01</div>
+          <div>
+            <h3>先从“理解项目”开始</h3>
+            <p>不要一开始就让 Codex 修改文件。新人应先让 Codex 解释项目结构、脚本用途、配置文件字段和报错含义。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div>
+            <h3>再做“只读型检查脚本”</h3>
+            <p>从扫描目录、统计文件、检查命名、导出报告开始。原则是只读取、不删除、不覆盖、不移动。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div>
+            <h3>然后修改已有小工具</h3>
+            <p>在已有脚本基础上增加检查规则、增加导出字段、优化报错提示、补充使用说明。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div>
+            <h3>最后进入真实项目流程</h3>
+            <p>将 Codex 生成的工具接入资源提交、自查、验收和文档沉淀流程，由 TA 或负责人进行审查。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="tips">
+        <div class="section-head">
+          <div class="section-kicker">Part 06</div>
+          <h2>Codex 使用技巧</h2>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>技巧 1：给足上下文</h3>
+            <p>说明项目环境、工具类型、检查目录、输入文件、输出格式、规则边界和验收标准。</p>
+          </div>
+          <div class="card">
+            <h3>技巧 2：先分析，再修改</h3>
+            <p>先让 Codex 输出原因、涉及文件、修改建议和风险点，确认后再让它动手。</p>
+          </div>
+          <div class="card">
+            <h3>技巧 3：明确禁止事项</h3>
+            <p>明确要求不要删除文件、不要移动资源、不要改核心逻辑、不要自动提交、不要引入新库。</p>
+          </div>
+          <div class="card">
+            <h3>技巧 4：要求输出验收方法</h3>
+            <p>每次完成后要求说明修改了什么、如何运行、如何验证、有什么风险、如何回滚。</p>
+          </div>
+          <div class="card">
+            <h3>技巧 5：复杂任务拆小</h3>
+            <p>不要一次做完整系统，按扫描、检查、报告、界面、文档、流程接入逐步推进。</p>
+          </div>
+          <div class="card">
+            <h3>技巧 6：保持团队风格</h3>
+            <p>提供团队命名规范、目录规范、注释规范、日志格式和文档模板，让 Codex 按统一风格输出。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="prompts">
+        <div class="section-head">
+          <div class="section-kicker">Part 07</div>
+          <h2>常用提示词模板</h2>
+        </div>
+
+        <h3>7.1 项目理解模板</h3>
+        <div class="prompt">请帮我理解这个项目的结构。
+
+重点说明：
+1. 项目的主要目录分别是什么作用。
+2. 美术资源相关目录在哪里。
+3. UI、角色、场景、配置表分别可能在哪些目录。
+4. 哪些目录是新人不要随便修改的。
+5. 如果我要做美术资源检查工具，应该优先看哪些文件。
+
+请用适合游戏美术团队理解的方式说明。</div>
+
+        <h3>7.2 报错分析模板</h3>
+        <div class="prompt">请帮我分析以下报错。
+
+要求：
+1. 先解释报错是什么意思。
+2. 再判断可能原因。
+3. 列出需要检查的文件或路径。
+4. 不要直接修改文件。
+5. 给出排查步骤。
+6. 最后给出建议修复方案。
+
+报错内容如下：
+【粘贴报错信息】</div>
+
+        <h3>7.3 资源检查脚本模板</h3>
+        <div class="prompt">请帮我写一个资源检查脚本。
+
+项目环境：
+- Unity 项目
+- Windows 环境
+- 使用 Python
+
+检查目录：
+- Assets/UI/Icon
+
+检查规则：
+1. 只检查 PNG 文件。
+2. 图片尺寸必须是 256x256。
+3. 文件名只能包含小写英文、数字、下划线。
+4. 文件名不能包含空格、中文、特殊符号。
+5. 不要自动修改或删除任何文件。
+
+输出要求：
+1. 输出 CSV 报告。
+2. 报告包含文件路径、实际尺寸、命名检查结果、错误原因。
+3. 控制台输出统计结果。
+4. 提供运行方式说明。</div>
+
+        <h3>7.4 Unity Editor 工具模板</h3>
+        <div class="prompt">请帮我写一个 Unity Editor 工具。
+
+工具目标：
+- 给美术同学使用。
+- 用于检查 UI 图片资源是否符合规范。
+
+功能要求：
+1. 在菜单栏增加 ArtTools/Check UI Textures。
+2. 点击后弹出编辑器窗口。
+3. 可以选择检查目录。
+4. 点击按钮后开始检查。
+5. 显示不合规资源列表。
+6. 不自动修改资源。
+7. 可以导出 CSV 报告。
+
+代码要求：
+1. 代码结构简单。
+2. 注释清晰。
+3. 错误提示友好。
+4. 适合非程序背景的美术同学使用。</div>
+      </section>
+
+      <section id="risk">
+        <div class="section-head">
+          <div class="section-kicker">Part 08</div>
+          <h2>风险与边界</h2>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">核心原则：Codex 可以执行，但不能替代负责人决策</div>
+          <p>Codex 生成的代码、脚本、方案和修改都必须由团队成员审查。尤其是会删除、移动、覆盖、提交、发布、构建的任务，必须谨慎处理。</p>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>新人可以做</h3>
+            <ul>
+              <li>解释项目结构。</li>
+              <li>解释报错信息。</li>
+              <li>生成只读检查脚本。</li>
+              <li>导出资源清单。</li>
+              <li>生成工具说明文档。</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>新人不要直接做</h3>
+            <ul>
+              <li>批量删除资源。</li>
+              <li>批量移动目录。</li>
+              <li>修改核心框架。</li>
+              <li>修改构建配置。</li>
+              <li>自动提交或合并代码。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow">
+        <div class="section-head">
+          <div class="section-kicker">Part 09</div>
+          <h2>团队推荐工作流</h2>
+        </div>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>普通美术</h3>
+            <ol>
+              <li>描述资源问题。</li>
+              <li>让 Codex 整理规则。</li>
+              <li>使用低风险检查脚本。</li>
+              <li>查看报告并修正资源。</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>技术美术</h3>
+            <ol>
+              <li>收集团队痛点。</li>
+              <li>转化为检查规则。</li>
+              <li>生成工具原型。</li>
+              <li>审查并接入流程。</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>美术总监</h3>
+            <ol>
+              <li>识别高频低效问题。</li>
+              <li>制定工具化优先级。</li>
+              <li>建立提示词和规范库。</li>
+              <li>推动团队效率体系建设。</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="plan">
+        <div class="section-head">
+          <div class="section-kicker">Part 10</div>
+          <h2>从入门到精通的学习计划</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="phase">
+            <div class="phase-head">
+              <h3>阶段一：认知入门</h3>
+              <span class="kbd">第 1 周</span>
+            </div>
+            <p><strong>目标：</strong>知道 Codex 是什么，能用它解释问题，不要求写复杂代码。</p>
+            <ul>
+              <li>理解 Codex 与 ChatGPT 的区别。</li>
+              <li>理解项目目录、文件路径、脚本、版本管理的基础概念。</li>
+              <li>练习让 Codex 解释项目结构、脚本和报错。</li>
+            </ul>
+          </div>
+
+          <div class="phase">
+            <div class="phase-head">
+              <h3>阶段二：基础使用</h3>
+              <span class="kbd">第 2-3 周</span>
+            </div>
+            <p><strong>目标：</strong>能让 Codex 生成低风险工具脚本。</p>
+            <ul>
+              <li>练习文件清单导出。</li>
+              <li>练习命名规范检查。</li>
+              <li>练习 PNG 图片尺寸检查。</li>
+              <li>练习 CSV 报告导出。</li>
+            </ul>
+          </div>
+
+          <div class="phase">
+            <div class="phase-head">
+              <h3>阶段三：项目实战</h3>
+              <span class="kbd">第 4-6 周</span>
+            </div>
+            <p><strong>目标：</strong>能把 Codex 应用到真实项目流程中。</p>
+            <ul>
+              <li>完成 UI 图标规范检查工具。</li>
+              <li>完成角色资源完整性检查工具。</li>
+              <li>完成场景贴图统计工具。</li>
+              <li>生成团队可读的工具文档。</li>
+            </ul>
+          </div>
+
+          <div class="phase">
+            <div class="phase-head">
+              <h3>阶段四：团队协作</h3>
+              <span class="kbd">第 7-10 周</span>
+            </div>
+            <p><strong>目标：</strong>让 Codex 进入团队协作流程，而不是个人临时使用。</p>
+            <ul>
+              <li>建立美术团队 Codex 使用规范。</li>
+              <li>建立提示词模板库。</li>
+              <li>建立工具需求模板。</li>
+              <li>建立工具验收清单。</li>
+            </ul>
+          </div>
+
+          <div class="phase">
+            <div class="phase-head">
+              <h3>阶段五：进阶精通</h3>
+              <span class="kbd">第 11-16 周</span>
+            </div>
+            <p><strong>目标：</strong>让 Codex 成为团队研发效率体系的一部分。</p>
+            <ul>
+              <li>建立完整美术资源检查系统。</li>
+              <li>建立 UI 资源自动化验收流程。</li>
+              <li>建立美术工具统一入口。</li>
+              <li>建立项目研发问题自动分析模板。</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>阶段</th>
+              <th>目标</th>
+              <th>适合人群</th>
+              <th>代表产出</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>阶段一</td>
+              <td>认识 Codex</td>
+              <td>全体美术成员</td>
+              <td>项目结构说明、报错解释</td>
+            </tr>
+            <tr>
+              <td>阶段二</td>
+              <td>基础脚本</td>
+              <td>美术、TA</td>
+              <td>文件检查脚本、CSV 报告</td>
+            </tr>
+            <tr>
+              <td>阶段三</td>
+              <td>项目实战</td>
+              <td>TA、主美、UI 负责人</td>
+              <td>资源检查工具、使用文档</td>
+            </tr>
+            <tr>
+              <td>阶段四</td>
+              <td>团队协作</td>
+              <td>美术负责人、TA</td>
+              <td>提示词库、工具规范</td>
+            </tr>
+            <tr>
+              <td>阶段五</td>
+              <td>进阶体系</td>
+              <td>美术总监、技术负责人</td>
+              <td>自动化检查系统、工具链</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="level">
+        <div class="section-head">
+          <div class="section-kicker">Part 11</div>
+          <h2>美术团队 Codex 能力分级</h2>
+        </div>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>L1：了解型用户</h3>
+            <p>能让 Codex 解释问题、解释报错、整理需求，不直接修改项目文件。</p>
+          </div>
+          <div class="card">
+            <h3>L2：基础使用用户</h3>
+            <p>能生成简单检查脚本，运行低风险工具，看懂输出报告。</p>
+          </div>
+          <div class="card">
+            <h3>L3：项目实战用户</h3>
+            <p>能将项目问题拆成工具需求，推动 Codex 完成工具原型。</p>
+          </div>
+          <div class="card">
+            <h3>L4：流程建设用户</h3>
+            <p>能建立团队工具规范、代码审查流程、工具发布流程和模板库。</p>
+          </div>
+          <div class="card">
+            <h3>L5：效率体系负责人</h3>
+            <p>能从项目研发效率角度规划 Codex，推动 AI Agent 融入美术研发流程。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="library">
+        <div class="section-head">
+          <div class="section-kicker">Part 12</div>
+          <h2>团队资料库建设</h2>
+        </div>
+        <div class="grid cols-4">
+          <div class="card">
+            <h3>提示词模板库</h3>
+            <p>项目理解、报错分析、资源检查、工具开发、代码审查、文档生成。</p>
+          </div>
+          <div class="card">
+            <h3>工具脚本库</h3>
+            <p>UI 工具、角色工具、场景工具、配置表工具、图片检查工具。</p>
+          </div>
+          <div class="card">
+            <h3>规范文档库</h3>
+            <p>命名规范、提交规范、目录规范、工具使用规范、Git 提交流程。</p>
+          </div>
+          <div class="card">
+            <h3>案例复盘库</h3>
+            <p>记录问题背景、提示词、工具产出、节省时间、风险和最终沉淀。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary">
+        <div class="section-head">
+          <div class="section-kicker">Part 13</div>
+          <h2>总结</h2>
+        </div>
+        <p>Codex 对游戏美术团队的意义，不是让美术设计师变成程序员，而是让团队具备更强的工程协作能力、自动化意识和流程沉淀能力。</p>
+        <p>它最适合解决三类问题：重复性问题、沟通性问题和流程性问题。美术总监可以从高频、低风险、规则明确的场景切入，例如 UI 图标检查、资源命名检查、目录结构检查、配置表字段检查，再逐步扩展到工具链、自动化验收和团队知识库建设。</p>
+        <div class="callout">
+          <div class="callout-title">最终目标</div>
+          <p>让 Codex 从个人尝鲜工具，升级为美术团队的效率基础设施：把经验变成规范，把规范变成工具，把工具变成流程，把流程变成团队知识资产。</p>
+        </div>
+      </section>
+
+      <div class="footer">
+        文档用途：游戏研发团队内部培训、Codex 新人入门、技术美术工具链建设、美术团队效率提升。
+      </div>
+    </main>
+  </div>
+</body>
+</html>
